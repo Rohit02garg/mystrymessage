@@ -19,10 +19,14 @@ export async function proxy(request: NextRequest) {
   }
 
   // If you want to protect the dashboard
+  // return NextResponse.redirect(new URL('/home', request.url))
   if (!token && url.pathname.startsWith('/dashboard')) {
     return NextResponse.redirect(new URL('/sign-in', request.url));
   }
 
+
+  // 3. For all other requests (like visiting '/' while not logged in),
+  //    allow the request to proceed as normal.
   return NextResponse.next()
 }
 
