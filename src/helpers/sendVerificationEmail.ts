@@ -10,15 +10,21 @@ export async function sendVerificationEmail(
     verifyCode: string
 ): Promise<ApiResponse>{
     try {
+
+        console.log("Sending verification email to:", email);
+
         await resend.emails.send({
             from: "onboarding@resend.dev",
             to: email,
             subject: "Mystry message Verification Code",
             react: VerificationEmail({
-                username: username,
+                username,
                 otp: verifyCode
             })
         });
+
+        console.log("Verification email sent to:", email);
+
         return {
             success: true,
             message: "Verification email sent successfully."

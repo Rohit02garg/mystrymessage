@@ -10,7 +10,7 @@ export const authOptions: NextAuthOptions = {
             id: "credentials",
             name: "Credentials",
             credentials: {
-                email: { label: "Email", type: "text"},
+                identifier: { label: "Email or Username", type: "text" },
                 password: { label: "Password", type: "password" },
             },
             async authorize(credentials: any): Promise<any>{
@@ -38,7 +38,7 @@ export const authOptions: NextAuthOptions = {
                         throw new Error("Password is not correct")
                     }
 
-                } catch (err: any) {
+                }catch (err: any) {
                     throw new Error(err)
                 }
             }
