@@ -4,7 +4,7 @@ type ConnectionObject = {
     isConnected?: number;
 }
 
-const connection : ConnectionObject = {};
+const connection: ConnectionObject = {};
 
 async function dbConnect(): Promise<void> {
 
@@ -14,7 +14,9 @@ async function dbConnect(): Promise<void> {
     }
 
     try {
-        const db = await mongoose.connect(process.env.MONGODB_URI || "",{});
+        const db = await mongoose.connect(process.env.MONGODB_URI || "", {});
+
+
 
         connection.isConnected = db.connections[0].readyState;
 
@@ -24,7 +26,7 @@ async function dbConnect(): Promise<void> {
 
         process.exit(1);
     }
-    
+
 }
 
 export default dbConnect;
